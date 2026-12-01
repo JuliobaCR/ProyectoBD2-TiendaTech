@@ -1,0 +1,11 @@
+﻿SKU;Producto;Categoria;Marca;Unidades;Ingresos;PosicionUnidades;PosicionIngresos
+ALM-006;Samsung 990 EVO 2 TB;Almacenamiento;Samsung;12;1176000,00;1;19
+LAP-006;Lenovo ThinkPad E14;Laptops;Lenovo;10;5348000,00;2;1
+LAP-002;Lenovo IdeaPad Slim 5;Laptops;Lenovo;10;4200000,00;2;3
+TEC-001;Logitech MX Keys S;Teclados;Logitech;10;680000,00;2;26
+REL-002;Samsung Galaxy Watch7;Relojes inteligentes;Samsung;9;1485000,00;5;15
+ACC-002;Kingston Fury 16 GB DDR5;Accesorios;Kingston;9;414000,00;5;32
+CEL-002;Samsung Galaxy S24;Celulares;Samsung;8;4160000,00;7;4
+CEL-005;Xiaomi 14T;Celulares;Xiaomi;8;2720000,00;7;7
+AUD-002;Apple AirPods Pro 2;Audio;Apple;8;1240000,00;7;17
+TAB-003;Lenovo Tab M11;Tablets;Lenovo;8;920000,00;7;22

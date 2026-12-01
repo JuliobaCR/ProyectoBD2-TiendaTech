@@ -1,0 +1,37 @@
+﻿PedidoId;FechaPedido;Estado;Cliente;Correo;Lineas;Unidades;Subtotal;DescuentoTotal;CostoEnvio;Total
+36;05/11/2026 16:00;Pendiente;Héctor Navarro Leiva;cliente08@correo.test;4;8;1166000,00;0,00;4500,00;1170500,00
+35;04/11/2026 09:00;Confirmado;Karla Esquivel Monge;cliente11@correo.test;2;4;850000,00;0,00;2500,00;852500,00
+34;20/10/2026 11:00;Confirmado;Mariana Zúñiga Alfaro;cliente13@correo.test;1;1;115000,00;0,00;4500,00;119500,00
+33;14/10/2026 10:00;En preparación;Bryan Mora Quesada;cliente02@correo.test;6;12;1346000,00;0,00;4000,00;1350000,00
+32;09/10/2026 14:00;En preparación;Pablo Granados Sibaja;cliente16@correo.test;7;14;2249000,00;0,00;2500,00;2251500,00
+31;03/10/2026 13:00;Enviado;Elena Jiménez Arias;cliente05@correo.test;4;9;2409000,00;0,00;5000,00;2414000,00
+30;18/09/2026 08:00;Enviado;Javier Cordero Ulate;cliente10@correo.test;1;2;1120000,00;0,00;5000,00;1125000,00
+29;08/09/2026 16:00;Entregado;Sergio Montero Badilla;cliente18@correo.test;6;12;4406000,00;0,00;4500,00;4410500,00
+28;02/09/2026 15:00;Entregado;Gabriela Araya Campos;cliente07@correo.test;3;6;718000,00;0,00;4000,00;722000,00
+27;27/08/2026 12:00;Entregado;Daniel Vargas Solís;cliente04@correo.test;3;6;488000,00;0,00;4500,00;492500,00
+26;17/08/2026 10:00;Entregado;Luis Hidalgo Porras;cliente12@correo.test;8;16;2946000,00;0,00;4000,00;2950000,00
+25;11/08/2026 09:00;Entregado;Andrea Solano Vega;cliente01@correo.test;5;9;1695500,00;0,00;2500,00;1698000,00
+24;06/08/2026 13:00;Entregado;Olga Fonseca Marín;cliente15@correo.test;6;12;1904500,00;0,00;5000,00;1909500,00
+23;26/07/2026 14:00;Entregado;Fabián Castro Méndez;cliente06@correo.test;2;4;617000,00;0,00;2500,00;619500,00
+22;15/07/2026 17:00;Cancelado;Irene Salazar Brenes;cliente09@correo.test;8;15;4118000,00;0,00;4500,00;4122500,00
+21;05/07/2026 15:00;Entregado;Raquel Villalobos Acuña;cliente17@correo.test;5;11;2531000,00;0,00;4000,00;2535000,00
+20;24/06/2026 11:00;Entregado;Camila Rojas Chaves;cliente03@correo.test;2;3;704000,00;0,00;4500,00;708500,00
+19;14/06/2026 09:00;Entregado;Karla Esquivel Monge;cliente11@correo.test;7;14;3303000,00;15000,00;2500,00;3290500,00
+18;03/06/2026 12:00;Entregado;Nelson Barrantes Rivas;cliente14@correo.test;5;10;1991500,00;20000,00;4500,00;1976000,00
+17;23/05/2026 13:00;Entregado;Elena Jiménez Arias;cliente05@correo.test;1;2;470000,00;0,00;5000,00;475000,00
+16;12/05/2026 16:00;Entregado;Héctor Navarro Leiva;cliente08@correo.test;7;15;2233000,00;0,00;4500,00;2237500,00
+15;02/05/2026 14:00;Entregado;Pablo Granados Sibaja;cliente16@correo.test;4;7;1790000,00;0,00;2500,00;1792500,00
+14;27/04/2026 11:00;Entregado;Mariana Zúñiga Alfaro;cliente13@correo.test;4;8;1568000,00;0,00;4500,00;1572500,00
+13;21/04/2026 10:00;Entregado;Bryan Mora Quesada;cliente02@correo.test;1;3;1260000,00;0,00;4000,00;1264000,00
+12;11/04/2026 08:00;Entregado;Javier Cordero Ulate;cliente10@correo.test;6;12;2144000,00;0,00;5000,00;2149000,00
+11;26/03/2026 13:00;Entregado;Olga Fonseca Marín;cliente15@correo.test;3;6;887000,00;0,00;5000,00;892000,00
+10;20/03/2026 12:00;Entregado;Daniel Vargas Solís;cliente04@correo.test;8;15;3029000,00;0,00;4500,00;3033500,00
+9;15/03/2026 16:00;Cancelado;Sergio Montero Badilla;cliente18@correo.test;1;1;265000,00;0,00;4500,00;269500,00
+8;09/03/2026 15:00;Entregado;Gabriela Araya Campos;cliente07@correo.test;6;12;1045500,00;0,00;4000,00;1049500,00
+7;24/02/2026 10:00;Entregado;Luis Hidalgo Porras;cliente12@correo.test;3;6;842000,00;0,00;4000,00;846000,00
+6;18/02/2026 09:00;Entregado;Andrea Solano Vega;cliente01@correo.test;8;17;3175000,00;279750,00;2500,00;2897750,00
+5;08/02/2026 17:00;Entregado;Irene Salazar Brenes;cliente09@correo.test;5;10;1176500,00;0,00;4500,00;1181000,00
+4;23/01/2026 12:00;Entregado;Nelson Barrantes Rivas;cliente14@correo.test;2;5;601000,00;0,00;4500,00;605500,00
+3;17/01/2026 11:00;Entregado;Camila Rojas Chaves;cliente03@correo.test;7;15;4073000,00;265500,00;4500,00;3812000,00
+2;12/01/2026 15:00;Entregado;Raquel Villalobos Acuña;cliente17@correo.test;8;16;3227000,00;0,00;4000,00;3231000,00
+1;06/01/2026 14:00;Entregado;Fabián Castro Méndez;cliente06@correo.test;5;9;1646500,00;0,00;2500,00;1649000,00
