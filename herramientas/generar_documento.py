@@ -19,15 +19,15 @@ import tempfile
 from pathlib import Path
 
 # ----------------------------------------------------------------- PORTADA (editar)
-INSTITUCION = "Nombre de la institución"
+INSTITUCION = "Tecnológico de Costa Rica"
 CURSO = "Bases de Datos"
-PROFESOR = "Nombre del profesor"
-GRUPO = "Grupo __"
+PROFESOR = "Diego Andrés Mora Rojas"
+GRUPO = ""  # sin número de grupo; si se llena, aparece junto al curso
 INTEGRANTES = [
-    "Nombre Apellido Apellido — carné",
-    "Nombre Apellido Apellido — carné",
-    "Nombre Apellido Apellido — carné",
-    "Nombre Apellido Apellido — carné",
+    "Julio Ricardo Barrios Amador — carné 2025081708",
+    "____________________________________ — carné ____________",
+    "____________________________________ — carné ____________",
+    "____________________________________ — carné ____________",
 ]
 FECHA_ENTREGA = "4 de diciembre de 2026"
 # -----------------------------------------------------------------
@@ -320,7 +320,7 @@ def main() -> None:
 
     integrantes = "".join(f"<li>{e(i)}</li>" for i in INTEGRANTES)
     documento = PLANTILLA.format(
-        institucion=e(INSTITUCION), curso=e(CURSO), profesor=e(PROFESOR), grupo=e(GRUPO), integrantes=integrantes,
+        institucion=e(INSTITUCION), curso=e(CURSO), profesor=e(PROFESOR), grupo=(" · " + e(GRUPO)) if GRUPO else "", integrantes=integrantes,
         fecha=e(FECHA_ENTREGA), n_tablas=len(columnas), n_procs=len(procedimientos), n_vistas=len(objetos.get("V", [])),
         n_triggers=len(objetos.get("T", [])), n_indices=len(indices), diagramas=diagramas,
         relaciones=tabla(["Entidad (1)", "Entidad (N)", "Cardinalidad", "Lectura"], [[e(x) for x in r] for r in RELACIONES_ENTRE_DIAGRAMAS]),
@@ -385,7 +385,7 @@ PLANTILLA = """<!doctype html>
 <body>
 
 <section class="portada">
-  <div><p style="font-size:14pt">{institucion}</p><p>{curso} · {grupo}</p></div>
+  <div><p style="font-size:14pt">{institucion}</p><p>{curso}{grupo}</p></div>
   <div>
     <p class="sub">Proyecto Programado II</p>
     <h1>TiendaTech</h1>
