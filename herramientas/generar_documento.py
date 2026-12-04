@@ -25,9 +25,9 @@ PROFESOR = "Diego Andrés Mora Rojas"
 GRUPO = ""  # sin número de grupo; si se llena, aparece junto al curso
 INTEGRANTES = [
     "Julio Ricardo Barrios Amador — carné 2025081708",
-    "____________________________________ — carné ____________",
-    "____________________________________ — carné ____________",
-    "____________________________________ — carné ____________",
+    "Nahomy Guisell Gómez Ruiz — carné 2025070751",
+    "Allison María Fernández Mora — carné 2025079753",
+    "Daniela González Vargas — carné 2025099168",
 ]
 FECHA_ENTREGA = "4 de diciembre de 2026"
 # -----------------------------------------------------------------
