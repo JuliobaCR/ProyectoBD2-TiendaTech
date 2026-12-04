@@ -18,15 +18,20 @@ base limpia. `09_evidencia_indices.sql` no deja cambios (termina con ROLLBACK).
 
 ## Observaciones
 
-Integrante: _(su nombre)_
+Integrante: Daniela Gonzalez Vargas
 
-Fecha en que se ejecutó: _(fecha)_
+Fecha en que se ejecutó: 04/12/26
 
 Una línea por captura explicando qué demuestra:
 
-- `01_pruebas_resultado.png`:
-- `02_pruebas_mensajes.png`:
-- `03_sobreventa.png`:
-- `04_concurrencia.png`:
-- `05_indices_lecturas.png`:
-- `06_indices_plan.png`:
+- `01_pruebas_resultado.png`: Se ejecutó el archivo de pruebas en SQL Server y se comprobó que las 20 pruebas se completaron correctamente, con el resultado PASA y sin ningún fallo.
+
+- `02_pruebas_mensajes.png`: Se muestran los mensajes generados durante la ejecución de las pruebas, los cuales permiten revisar el proceso y comprobar que el script terminó de ejecutarse.
+
+- `03_sobreventa.png`: Se comprobó que el sistema rechaza una compra cuando no hay suficientes existencias. El pedido no se registra y el inventario se mantiene sin cambios.
+
+- `04_concurrencia.png`: Se realizaron dos compras simultáneas de un producto que tenía una sola unidad disponible. Una compra fue confirmada y la otra rechazada, evitando que el inventario quedara negativo.
+
+- `05_indices_lecturas.png`: Se compararon las lecturas lógicas antes y después de utilizar los índices. Los resultados muestran una disminución en las lecturas, lo que demuestra que las consultas pueden realizarse de manera más eficiente.
+
+- `06_indices_plan.png`: Se muestra un plan de ejecución donde aparece la operación Index Seek utilizando el índice IX_Pedido_Cliente_Fecha. Esto demuestra que SQL Server utiliza el índice para localizar los pedidos de un cliente.
