@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>TiendaTech · Diagrama ER completo</title>
+<style>
+  body { margin: 0; background: #fff; font-family: "Segoe UI", Arial, sans-serif; color: #0d1321; }
+  header { padding: 18px 28px 6px; }
+  h1 { margin: 0; font-size: 22px; }
+  p { margin: 4px 0 0; color: #555; font-size: 13px; }
+  #diagrama { padding: 10px 20px 24px; }
+</style></head>
+<body>
+<header><h1>TiendaTech · Diagrama entidad-relación (25 tablas)</h1>
+<p>Generado desde el catálogo de SQL Server (base TiendaTechDB). PK = llave primaria, FK = llave foránea, UK = única.
+Cada línea va de la tabla padre a la hija y lleva el nombre de la columna foránea.</p></header>
+<div id="diagrama"></div>
+<pre id="fuente" hidden>erDiagram
+    AuditoriaPrecio {
+        int AuditoriaId PK
+        int ProductoId FK
+        decimal(12-2) PrecioAnterior
+        decimal(12-2) PrecioNuevo
+        datetime2 Fecha
+        int UsuarioId FK &quot;opcional&quot;
+        sysname UsuarioBD
+    }
+    Carrito {
+        int CarritoId PK
+        int ClienteId FK, UK
+        datetime2 FechaCreacion
+        datetime2 FechaActualizacion
+    }
+    Categoria {
+        int CategoriaId PK
+        nvarchar(60) Nombre UK
+        nvarchar(250) Descripcion &quot;opcional&quot;
+        bit Activo
+    }
+    Cliente {
+        int ClienteId PK
+        int UsuarioId FK, UK
+        nvarchar(60) Nombre
+        nvarchar(80) Apellidos
+        varchar(20) Identificacion UK
+        varchar(20) Telefono &quot;opcional&quot;
+        bit Activo
+        datetime2 FechaRegistro
+    }
+    DetalleCarrito {
+        int CarritoId PK, FK
+        int ProductoId PK, FK
+        int Cantidad
+        datetime2 FechaAgregado
+    }
+    DetallePedido {
+        int PedidoId PK, FK
+        int ProductoId PK, FK
+        int Cantidad
+        decimal(12-2) PrecioUnitario
+        decimal(12-2) DescuentoUnitario
+        decimal(12-2) CostoUnitario
+        int PromocionId FK &quot;opcional&quot;
+        decimal(14-2) TotalLinea &quot;calculada&quot;
+    }
+    Direccion {
+        int DireccionId PK
+        int ClienteId FK
+        int ZonaEnvioId FK
+        nvarchar(40) Alias
+        nvarchar(40) Provincia
+        nvarchar(60) Canton
+        nvarchar(60) Distrito
+        nvarchar(250) Detalle
+        bit Predeterminada
+        bit Activo
+    }
+    Envio {
+        int EnvioId PK
+        int PedidoId FK, UK
+        int ZonaEnvioId FK
+        varchar(30) NumeroGuia &quot;opcional&quot;
+        datetime2 FechaDespacho &quot;opcional&quot;
+        datetime2 FechaEntrega &quot;opcional&quot;
+    }
+    EstadoPedido {
+        tinyint EstadoId PK
+        nvarchar(30) Nombre UK
+        bit EsFinal
+    }
+    HistorialEstadoPedido {
+        int HistorialId PK
+        int PedidoId FK
+        tinyint EstadoAnteriorId FK &quot;opcional&quot;
+        tinyint EstadoNuevoId FK
+        datetime2 Fecha
+        int UsuarioId FK &quot;opcional&quot;
+        sysname UsuarioBD
+        nvarchar(250) Comentario &quot;opcional&quot;
+    }
+    Inventario {
+        int ProductoId PK, FK
+        int Existencia
+        int StockMinimo
+        datetime2 FechaActualizacion
+    }
+    Marca {
+        int MarcaId PK
+        nvarchar(60) Nombre UK
+        nvarchar(60) PaisOrigen &quot;opcional&quot;
+        bit Activo
+    }
+    MetodoPago {
+        int MetodoPagoId PK
+        nvarchar(40) Nombre UK
+        bit AprobacionInmediata
+        bit Activo
+    }
+    MovimientoInventario {
+        int MovimientoId PK
+        int ProductoId FK
+        varchar(10) Tipo
+        int Cantidad
+        int ExistenciaResultante
+        datetime2 Fecha
+        int UsuarioId FK
+        nvarchar(200) Motivo
+        int PedidoId FK &quot;opcional&quot;
+    }
+    Pago {
+        int PagoId PK
+        int PedidoId FK, UK
+        int MetodoPagoId FK
+        decimal(14-2) Monto
+        varchar(12) Estado
+        varchar(40) Referencia UK
+        datetime2 Fecha
+    }
+    Pedido {
+        int PedidoId PK
+        int ClienteId FK
+        int DireccionId FK
+        tinyint EstadoId FK
+        datetime2 FechaPedido
+        decimal(14-2) Subtotal
+        decimal(14-2) DescuentoTotal
+        decimal(10-2) CostoEnvio
+        decimal(14-2) Total &quot;calculada&quot;
+    }
+    Producto {
+        int ProductoId PK
+        varchar(20) SKU UK
+        nvarchar(120) Nombre
+        nvarchar(500) Descripcion &quot;opcional&quot;
+        nvarchar(1000) Especificaciones &quot;opcional&quot;
+        int MarcaId FK
+        int CategoriaId FK
+        decimal(12-2) Precio
+        decimal(12-2) Costo
+        bit Destacado
+        bit Activo
+        datetime2 FechaCreacion
+    }
+    ProductoImagen {
+        int ImagenId PK
+        int ProductoId FK
+        nvarchar(400) Url
+        bit EsPrincipal
+        tinyint Orden
+    }
+    Promocion {
+        int PromocionId PK
+        nvarchar(80) Nombre UK
+        char(1) TipoDescuento
+        decimal(12-2) Valor
+        date FechaInicio
+        date FechaFin
+        bit Activo
+    }
+    PromocionProducto {
+        int PromocionId PK, FK
+        int ProductoId PK, FK
+    }
+    Resena {
+        int ResenaId PK
+        int ClienteId FK, UK
+        int ProductoId FK, UK
+        tinyint Calificacion
+        nvarchar(500) Comentario &quot;opcional&quot;
+        datetime2 Fecha
+        bit Activo
+    }
+    Rol {
+        tinyint RolId PK
+        nvarchar(30) Nombre UK
+    }
+    TransicionEstado {
+        tinyint EstadoOrigenId PK, FK
+        tinyint EstadoDestinoId PK, FK
+    }
+    Usuario {
+        int UsuarioId PK
+        nvarchar(120) Correo UK
+        nvarchar(255) HashContrasena
+        tinyint RolId FK
+        bit Activo
+        datetime2 FechaCreacion
+        datetime2 UltimoAcceso &quot;opcional&quot;
+    }
+    ZonaEnvio {
+        int ZonaEnvioId PK
+        nvarchar(60) Nombre UK
+        decimal(10-2) Tarifa
+        tinyint DiasEstimados
+        bit Activo
+    }
+    Carrito ||--o{ DetalleCarrito : &quot;CarritoId&quot;
+    Categoria ||--o{ Producto : &quot;CategoriaId&quot;
+    Cliente ||--o{ Carrito : &quot;ClienteId&quot;
+    Cliente ||--o{ Direccion : &quot;ClienteId&quot;
+    Cliente ||--o{ Pedido : &quot;ClienteId&quot;
+    Cliente ||--o{ Resena : &quot;ClienteId&quot;
+    Direccion ||--o{ Pedido : &quot;DireccionId&quot;
+    EstadoPedido |o--o{ HistorialEstadoPedido : &quot;EstadoAnteriorId&quot;
+    EstadoPedido ||--o{ HistorialEstadoPedido : &quot;EstadoNuevoId&quot;
+    EstadoPedido ||--o{ Pedido : &quot;EstadoId&quot;
+    EstadoPedido ||--o{ TransicionEstado : &quot;EstadoOrigenId&quot;
+    EstadoPedido ||--o{ TransicionEstado : &quot;EstadoDestinoId&quot;
+    Marca ||--o{ Producto : &quot;MarcaId&quot;
+    MetodoPago ||--o{ Pago : &quot;MetodoPagoId&quot;
+    Pedido ||--o{ DetallePedido : &quot;PedidoId&quot;
+    Pedido ||--o{ Envio : &quot;PedidoId&quot;
+    Pedido ||--o{ HistorialEstadoPedido : &quot;PedidoId&quot;
+    Pedido |o--o{ MovimientoInventario : &quot;PedidoId&quot;
+    Pedido ||--o{ Pago : &quot;PedidoId&quot;
+    Producto ||--o{ AuditoriaPrecio : &quot;ProductoId&quot;
+    Producto ||--o{ DetalleCarrito : &quot;ProductoId&quot;
+    Producto ||--o{ DetallePedido : &quot;ProductoId&quot;
+    Producto ||--o{ Inventario : &quot;ProductoId&quot;
+    Producto ||--o{ MovimientoInventario : &quot;ProductoId&quot;
+    Producto ||--o{ ProductoImagen : &quot;ProductoId&quot;
+    Producto ||--o{ PromocionProducto : &quot;ProductoId&quot;
+    Producto ||--o{ Resena : &quot;ProductoId&quot;
+    Promocion |o--o{ DetallePedido : &quot;PromocionId&quot;
+    Promocion ||--o{ PromocionProducto : &quot;PromocionId&quot;
+    Rol ||--o{ Usuario : &quot;RolId&quot;
+    Usuario |o--o{ AuditoriaPrecio : &quot;UsuarioId&quot;
+    Usuario ||--o{ Cliente : &quot;UsuarioId&quot;
+    Usuario |o--o{ HistorialEstadoPedido : &quot;UsuarioId&quot;
+    Usuario ||--o{ MovimientoInventario : &quot;UsuarioId&quot;
+    ZonaEnvio ||--o{ Direccion : &quot;ZonaEnvioId&quot;
+    ZonaEnvio ||--o{ Envio : &quot;ZonaEnvioId&quot;</pre>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: false, theme: "default", er: { useMaxWidth: false, layoutDirection: "LR" } });
+  const { svg } = await mermaid.render("er-completo", document.getElementById("fuente").textContent);
+  document.getElementById("diagrama").innerHTML = svg;
+  const r = document.querySelector("#diagrama svg").getBoundingClientRect();
+  document.title = "LISTO " + Math.ceil(r.width + 40) + "x" + Math.ceil(r.bottom + 30);
+</script>
+</body></html>
